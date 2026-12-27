@@ -1,7 +1,7 @@
 import ModbusRTU from "modbus-serial";
 import { IModbusConnection, IRegister, IRegisters, registers } from "./config";
 
-export const readData = async (client: any, register: IRegister) => {
+export const readData = async (client: ModbusRTU, register: IRegister) => {
   if (register.display) {
     // console.log(register);
     if (register.func instanceof Function) {
@@ -15,8 +15,8 @@ export const readData = async (client: any, register: IRegister) => {
       // try to read data
       try {
         const data = await client.readHoldingRegisters(
-          register.register,
-          register.length
+          register.register!,
+          register.length!
         );
 
         register.lastValue = data.buffer.readInt32BE(0);
@@ -42,7 +42,7 @@ const findLongestName = (registers: IRegister[]) => {
   let maxLength = 0;
   const reg = registers
     .filter((item: IRegister) => item.display)
-    .forEach((item: any) => {
+    .forEach((item: IRegister) => {
       if (item.name.length > maxLength) {
         maxLength = item.name.length;
       }

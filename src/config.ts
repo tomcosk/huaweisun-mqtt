@@ -109,10 +109,10 @@ export const registers: IRegisters = [
     name: "Total house energy consumption",
     lastValue: 0,
     type: "func",
-    func: (regs: any) => {
-      const solar = regs.find((r: any) => r.type === "accumulatedSolar")?.lastValue || 0;
-      const exportE = regs.find((r: any) => r.type === "accumulatedExport")?.lastValue || 0;
-      const importE = regs.find((r: any) => r.type === "accumulatedImport")?.lastValue || 0;
+    func: (regs: IRegister[]) => {
+      const solar = regs.find((r) => r.type === "accumulatedSolar")?.lastValue || 0;
+      const exportE = regs.find((r) => r.type === "accumulatedExport")?.lastValue || 0;
+      const importE = regs.find((r) => r.type === "accumulatedImport")?.lastValue || 0;
       return (solar - exportE) + importE;
     },
     displayUnit: "kWh",
@@ -123,9 +123,9 @@ export const registers: IRegisters = [
     name: "Total house consumption",
     lastValue: 0,
     type: "func",
-    func: (regs: any) => {
-      const activePower = regs.find((r: any) => r.name === "active power")?.lastValue || 0;
-      const gridPower = regs.find((r: any) => r.name === "grid")?.lastValue || 0;
+    func: (regs: IRegister[]) => {
+      const activePower = regs.find((r) => r.name === "active power")?.lastValue || 0;
+      const gridPower = regs.find((r) => r.name === "grid")?.lastValue || 0;
       // Grid is now HA-Standard: Positive = Import, Negative = Export
       // activePower is positive Inverter output (kW after math 0.001)
       // formula: House = Inverter - NetGrid (where NetGrid is Export)

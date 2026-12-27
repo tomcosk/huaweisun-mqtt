@@ -25,7 +25,7 @@ export async function RUN() {
         await clientConneect(client, connection);
       }
 
-      const jsn: any = {};
+      const jsn: Record<string, number> = {};
 
       // Read each essential register individually with a gap
       const essentialAddrs = [32064, 32080, 32106, 37113, 37119, 37121];
